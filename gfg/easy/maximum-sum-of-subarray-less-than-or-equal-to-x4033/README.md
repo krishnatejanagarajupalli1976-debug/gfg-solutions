@@ -22,34 +22,27 @@ Explanation: Subarray having maximum sum is [2, 4] or [6].
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T13:41:45.403Z  
+**Submitted:** 2026-12-05T13:46:14.270Z  
 
-```java
-class Solution {
-    public int maxSum(int[] arr, int x) {
-        int sum = 0;
-        int maxsum = 0;
-        int left = 0;
-        int right = 0;
-
-        while (right < arr.length) {
-            sum += arr[right];
-
-            while (sum > x) {
-                sum -= arr[left];
-                left++;
-            }
-
-            maxsum = Math.max(maxsum, sum);
-            right++;
-        }
-
-        return maxsum;
-    }
-}
+```py
+class Solution:
+    def maxSum(self, arr, x):
+        # code here
+        left=0
+        right=0
+        sum=0
+        maxsum=0
+        while right<len(arr):
+            sum+=arr[right]
+            while sum>x:
+                sum=sum-arr[left]
+                left+=1
+            maxsum=max(maxsum,sum)
+            right+=1
+        return maxsum
 ```
 
 ---
