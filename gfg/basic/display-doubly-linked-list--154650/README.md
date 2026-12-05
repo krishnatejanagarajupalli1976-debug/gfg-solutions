@@ -32,54 +32,38 @@ Explanation: After traversing forward the linked list will look like 34 -> 22 an
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T13:54:44.757Z  
+**Submitted:** 2026-12-05T14:00:51.686Z  
 
-```java
-/* Structure of doubly linked list Node
-class Node {
-  public int data;
-  public Node next;
-  public Node prev;
-
-  public Node(int x) {
-      data = x;
-      next = null;
-      prev = null;
-  }
-};*/
-class Solution {
-    public List<List<Integer>> displayList(Node head) {
-        // code here
-        List<Integer> front =new ArrayList<>();
-        List<Integer> back=new ArrayList<>();
-        List<List<Integer>> res=new ArrayList<>();
-        Node temp=head;
-        //forward
-        while(temp!=null)
-        {
-            front.add(temp.data);
-            temp=temp.next;
-        }
-        temp=head;
-        while(temp.next!=null)
-        {
-            temp=temp.next;
-        }
-        //back
-        while(temp!=null)
-        {
-            back.add(temp.data);
-            temp=temp.prev;
-        }
-        res.add(front);
-        res.add(back);
-        return res;
-        
-    }
-}
+```py
+''' Structure of doubly linked list Node
+  class Node:
+      def __init__(self, x):
+          self.data = x
+          self.next = None
+          self.prev = None
+'''
+class Solution:
+    def displayList(self, head):
+        # code here
+        front=[]
+        back=[]
+        res=[]
+        temp=head
+        while temp!=None:
+            front.append(temp.data)
+            temp=temp.next
+        temp=head
+        while temp.next!=None:
+            temp=temp.next
+        while temp!=None:
+            back.append(temp.data)
+            temp=temp.prev
+        res.append(front)
+        res.append(back)
+        return res
 ```
 
 ---
