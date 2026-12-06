@@ -23,31 +23,23 @@ Explanation:As the triangle is not possible because the condition: the sum of tw
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-06T15:57:31.495Z  
+**Submitted:** 2026-12-06T16:00:00.647Z  
 
-```java
-class Solution {
-    public int maxPerimeter(int[] arr) {
-        // code here
-        Arrays.sort(arr);
-        int i=arr.length-1;
-        while(i>=2)
-        {
-            if(arr[i-2]+arr[i-1]>arr[i])
-            {
-                return arr[i-1]+arr[i]+arr[i-2];
-            }
-            else
-            {
-                i--;
-            }
-        }
-        return -1;
-    }
-}
+```py
+class Solution:
+    def maxPerimeter(self, arr):
+        #code here.
+        arr.sort()
+        i=len(arr)-1
+        while i>=2:
+            if arr[i-1]+arr[i-2]>arr[i]:
+                return arr[i-1]+arr[i-2]+arr[i]
+            else:
+                i-=1
+        return -1
 ```
 
 ---
