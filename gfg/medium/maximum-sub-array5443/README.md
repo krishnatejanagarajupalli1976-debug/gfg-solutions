@@ -37,7 +37,7 @@ Explanation: The valid non-negative subarrays are [1, 2, 5] and [2, 6]. Both hav
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T16:29:07.730Z  
+**Submitted:** 2026-12-07T16:31:25.689Z  
 
 ```java
 
