@@ -36,50 +36,35 @@ Output: [1,2]
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 8.80%)  
-**Memory:** 42.5 MB (beats 99.74%)  
-**Submitted:** 2026-12-08T17:08:29.638Z  
+**Language:** Python  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19 MB (beats 90.21%)  
+**Submitted:** 2026-12-08T17:12:51.018Z  
 
-```java
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
-class Solution {
-    public ListNode partition(ListNode head, int x) {
-        ArrayList<Integer> less=new ArrayList<>();
-        ArrayList<Integer> pre=new ArrayList<>();
-        ListNode temp=head;
-        while(temp!=null)
-        {
-            if(temp.val<x)
-            {
-                less.add(temp.val);
-            }
-            else
-            {
-                pre.add(temp.val);
-            }
-            temp=temp.next;
-        }
-        less.addAll(pre);
-        ListNode temp2=head;
-        for(int i=0;i<less.size();i++)
-        {
-            temp2.val=less.get(i);
-            temp2=temp2.next;
-        }
-        return head;
+```py
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def partition(self, head: ListNode | None, x: int) -> ListNode | None:
+        less=[]
+        pre=[]
+        temp=head
+        while temp is not None:
+            if temp.val<x:
+                less.append(temp.val)
+            else:
+                pre.append(temp.val)
+            temp=temp.next
+        temp2=head
+        less.extend(pre)
+        for i in range(len(less)):
+            temp2.val=less[i]
+            temp2=temp2.next
+        return head
         
-    }
-}
 ```
 
 ---
