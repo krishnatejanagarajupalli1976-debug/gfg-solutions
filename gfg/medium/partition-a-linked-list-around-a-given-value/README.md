@@ -36,61 +36,40 @@ Explanation: Nodes with a value less than 3 come first, then equal to 3 and then
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-08T16:46:22.348Z  
+**Submitted:** 2026-12-08T16:56:53.202Z  
 
-```java
-/* Structure of linked list Node
-class Node {
-  public:
-    int data;
-    Node* next;
+```py
+# Structure of linked list Node
+# class Node:
+#   def __init__(self, x):
+#       self.data = x
+#       self.next = None
 
-    Node(int x) {
-        data = x;
-        next = null;
-    }
-};
-*/
-class Solution {
-    public Node partition(Node head, int x) {
-        // code here
-        ArrayList<Integer> less=new ArrayList<>();
-                ArrayList<Integer> equal=new ArrayList<>();
-        ArrayList<Integer> greater=new ArrayList<>();
-        Node temp=head;
-        while(temp!=null)
-        {
-            if(temp.data<x)
-            {
-                less.add(temp.data);
-            }
-            else if(temp.data==x)
-            {
-                equal.add(temp.data);
-            }
-            else
-            {
-                greater.add(temp.data);
-            }
-            temp=temp.next;
-        }
-        less.addAll(equal);
-        less.addAll(greater);
-        Node temp2=head;
-        for(int i=0;i<less.size();i++)
-        {
-            temp2.data=less.get(i);
-            temp2=temp2.next;
-        }
-        return head;
-        
-
-        
-    }
-};
+class Solution:
+    def partition(self, head, x):
+        # code here
+        less=[]
+        equal=[]
+        greater=[]
+        temp=head
+        while temp is not None:
+            if temp.data<x:
+                less.append(temp.data)
+            elif temp.data==x:
+                equal.append(temp.data)
+            else:
+                greater.append(temp.data)
+            temp=temp.next
+        less.extend(equal)
+        less.extend(greater)
+        temp2=head
+        for i in range(len(less)):
+            temp2.data=less[i]
+            temp2=temp2.next
+        return head
 ```
 
 ---
