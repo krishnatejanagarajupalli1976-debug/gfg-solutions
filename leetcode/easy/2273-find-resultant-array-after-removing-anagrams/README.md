@@ -15,7 +15,7 @@ An  **Anagram**  is a word or phrase formed by rearranging the letters of a diff
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
@@ -51,38 +51,45 @@ No two adjacent strings in words are anagrams of each other, so no operations ar
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 3 ms (beats 77.89%)  
-**Memory:** 45.8 MB (beats 66.32%)  
-**Submitted:** 2026-12-10T06:25:24.804Z  
+**Language:** Python  
+**Runtime:** 4 ms (beats 77.84%)  
+**Memory:** 19.1 MB (beats 86.68%)  
+**Submitted:** 2026-12-10T06:35:04.497Z  
 
-```java
-class Solution {
-    public List<String> removeAnagrams(String[] words) {
-        List<String> ans=new ArrayList<>();
-        char[] ch=words[0].toCharArray();
-        Arrays.sort(ch);
-                     String prev=new String(ch);
+```py
+class Solution:
+    def removeAnagrams(self, words: list[str]) -> list[str]:
+        
+    
 
-        ans.add(words[0]);
-        for(int i=1;i<words.length;i++)
-        {
-            char[] c2=words[i].toCharArray();
+        ans= []
 
-             Arrays.sort(c2);
-             String curr=new String(c2);
-             if(!curr.equals(prev))
-             {
-                ans.add(words[i]);
-                prev=curr;
-             }
+        ch = ''.join(sorted(( words[0])))
+        prev=ch
 
-        }
-        return ans;
+       
+        ans.append(words[0])
+
+        for i in range(1,len(words)):
+        
+            c2 =''.join(sorted(words[i]))
+
+           
+
+            curr = c2
+
+            if curr!=prev:
+
+            
+                ans.append(words[i])
+                prev = curr
+            
+        
+
+        return ans
+    
 
         
-    }
-}
 ```
 
 ---
