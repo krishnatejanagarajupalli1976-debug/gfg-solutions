@@ -13,14 +13,15 @@ class Node {
 class Solution {
     public boolean detectLoop(Node head) {
         // code here
-        Node slow=head;
-        Node fast=head;
-        while(fast!=null && fast.next!=null)
+        if(head.next==null) return false;
+        HashSet<Node> set=new HashSet<>();
+        Node temp=head;
+        while(temp!=null)
         {
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast)return true;
-            
+            if(set.contains(temp))
+            return true;
+            set.add(temp);
+            temp=temp.next;
         }
         return false;
         
