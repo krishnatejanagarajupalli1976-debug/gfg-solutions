@@ -34,54 +34,38 @@ Explanation: There is no loop.
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-13T13:31:55.356Z  
+**Submitted:** 2026-12-13T13:40:21.824Z  
 
-```java
-/* Structure of Linked List Node
-class Node {
-    int data;
-    Node next;
-
-    Node(int x) {
-        data = x;
-        next = null;
-    }
-}*/
-
-class Solution {
-    public int lengthOfLoop(Node head) {
-        // code here
-        Node slow=head;
-        Node fast=head;
-        while(fast!=null && fast.next!=null)
-        {
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast)
-            {
-                return findlength(slow,fast);
-            }
+```py
+''' Structure of Linked List Node
+class Node:
+    def __init__(self, data): 
+        self.data = data
+        self.next = None
+'''
+class Solution:
+    def lengthOfLoop(self, head):
+        #code here
+        slow=head
+        fast=head
+        while fast!=None and fast.next!=None:
             
-        }
-        return 0;
-    }
-
-public int findlength(Node slow,Node fast)
-{
-    int cnt=1;
-    fast=fast.next;
-    while(slow!=fast)
-    {
-        cnt++;
-        fast=fast.next;
+            slow=slow.next
+            fast=fast.next.next
+            if slow==fast:
+                return self.findlength(slow,fast)
+        return 0
         
-    }
-    return cnt;
-}
-}
+    def findlength(self,slow,fast):
+        cnt=1
+        fast=fast.next
+        while slow!=fast:
+            cnt+=1
+            fast=fast.next
+        return cnt
 ```
 
 ---
