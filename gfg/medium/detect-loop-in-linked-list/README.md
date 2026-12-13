@@ -35,32 +35,41 @@ Explanation: There exists a loop as last node is connected back to the first nod
 
 ## Solution
 
-**Language:** Python  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-12T14:18:57.731Z  
+**Submitted:** 2026-12-13T13:08:30.818Z  
 
-```py
-''' Linked List Node Structure
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-'''
+```java
+/* Linked List Node Structure
+class Node {
+    int data;
+    Node next;
 
-class Solution:
-    def detectLoop(self, head):
-        # code here
-        slow=head
-        fast=head
-        while fast!=None and fast.next!=None:
-            slow=slow.next
-            fast=fast.next.next
-            if slow==fast:
-                return True
-        return False
+    Node(int x) {
+        data = x;
+        next = null;
+    }
+}
+*/
+
+class Solution {
+    public boolean detectLoop(Node head) {
+        // code here
+        if(head.next==null) return false;
+        HashSet<Node> set=new HashSet<>();
+        Node temp=head;
+        while(temp!=null)
+        {
+            if(set.contains(temp))
+            return true;
+            set.add(temp);
+            temp=temp.next;
+        }
+        return false;
         
-
+    }
+}
 ```
 
 ---
