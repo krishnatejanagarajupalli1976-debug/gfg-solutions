@@ -24,45 +24,33 @@ Explanation: Given linked list elements are 2 -> 2 -> 2 -> 2 -> 2, in which 2 is
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T10:06:10.258Z  
+**Submitted:** 2026-12-14T10:09:58.653Z  
 
-```java
-/* Structure of linked list Node
-class Node
-{
-    int data;
-    Node next;
-    Node(int d) {
-        data = d;
-        next = null;
-    }
-}*/
-class Solution {
-    public Node removeDuplicates(Node head) {
-        // code here
-        HashSet<Integer> set=new HashSet<>();
-        Node temp=head;
-        Node prev=null;
-        while(temp!=null)
-        {
-            if(set.contains(temp.data))
-            {
-                prev.next=temp.next;
-            }
-            else
-            {
-                set.add(temp.data);
-                prev=temp;
-            }
-            temp=temp.next;
-        }
-        return head;
-        
-    }
-}
+```py
+''' Structure of linked list Node
+class Node:
+    def __init__(self, data):   # data -> value stored in node
+        self.data = data
+        self.next = None
+
+'''
+class Solution:
+    def removeDuplicates(self, head):
+        # code here
+        seen=set()
+        temp=head
+        prev=None
+        while temp!=None:
+            if temp.data in seen:
+                prev.next=temp.next
+            else:
+                seen.add(temp.data)
+                prev=temp
+            temp=temp.next
+        return head
 ```
 
 ---
