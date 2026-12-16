@@ -30,41 +30,30 @@ Explanation:
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1.34 s  
+**Language:** Python  
+**Runtime:** 0.82 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T13:29:53.995Z  
+**Submitted:** 2026-12-16T13:32:00.253Z  
 
-```java
-/* Structure of Linked List Node
-class Node {
-    int data;
-    Node next;
+```py
+""" Structure of Linked List Node
+class Node:
+    def __init__(self, val):
+        self.data = val
+        self.next = None
+"""
 
-    Node(int x) {
-        data = x;
-        next = null;
-    }
-}
-*/
-
-class Solution {
-    Node reverseList(Node head) {
-        // code here
-        Node temp=head;
-        Node prev=null;
-        while(temp!=null)
-        {
-            Node front=temp.next;
-            temp.next=prev;
-            prev=temp;
-            temp=front;
-            
-        }
-        return prev;
-
-    }
-}
+class Solution:
+    def reverseList(self, head):
+        # Code here
+        temp=head
+        prev=None
+        while temp!=None:
+            front=temp.next
+            temp.next=prev
+            prev=temp
+            temp=front
+        return prev
 ```
 
 ---
